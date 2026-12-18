@@ -191,7 +191,7 @@
         ur.appendChild(el('span', 'v' + (hasUser ? '' : ' none'), hasUser ? a.userName : 'Chưa bàn giao'));
         info.appendChild(ur);
       }
-      [['dept', 'Khoa / phòng', a.department], ['pin', 'Vị trí', a.room], ['group', 'Nhóm', a.category], ['tag', 'Hãng / model', a.brandModel]]
+      [['pin', 'Vị trí', [a.department, a.room].filter(Boolean).join(' · ')], ['group', 'Nhóm', a.category], ['tag', 'Hãng / model', a.brandModel]]
         .forEach(function (r) {
           if (!r[2]) return;
           var row = el('div', 'row');
