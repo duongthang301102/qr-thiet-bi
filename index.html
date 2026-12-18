@@ -5,45 +5,78 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0c4a6e">
 <title>Thông tin thiết bị</title>
 <style>
-  :root { --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --bg:#f1f5f9; --brand:#0369a1; }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink);
-         font-variant-numeric: tabular-nums; -webkit-text-size-adjust:100%; }
-  header { background:var(--ink); color:#fff; padding:14px 18px calc(14px); }
-  header .org { font-weight:700; font-size:13px; letter-spacing:.04em; }
-  header .unit { font-size:11px; opacity:.7; margin-top:2px; }
-  main { padding:14px; max-width:560px; margin:0 auto; }
-  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:12px; }
-  .code { font-size:24px; font-weight:800; letter-spacing:.01em; }
-  .name { font-size:16px; font-weight:600; margin-top:2px; }
-  .badge { display:inline-flex; align-items:center; gap:6px; margin-top:10px; padding:3px 10px; border-radius:999px;
-           font-size:12px; font-weight:600; border:1px solid; }
-  .badge i { width:7px; height:7px; border-radius:50%; background:currentColor; }
-  .s-ok { color:#047857; background:#ecfdf5; border-color:#a7f3d0; }
-  .s-fix { color:#92400e; background:#fffbeb; border-color:#fde68a; }
-  .s-spare { color:#0369a1; background:#f0f9ff; border-color:#bae6fd; }
-  .s-bad { color:#b91c1c; background:#fef2f2; border-color:#fecaca; }
-  .s-off { color:#64748b; background:#f1f5f9; border-color:#e2e8f0; }
-  dl { margin:0; display:grid; grid-template-columns:auto 1fr; gap:8px 14px; font-size:14px; }
-  dt { color:var(--muted); }
-  dd { margin:0; font-weight:600; text-align:right; }
-  h2 { font-size:14px; margin:0 0 10px; }
-  .log { border-left:3px solid var(--brand); padding:2px 0 2px 12px; margin:0 0 14px; }
-  .log:last-child { margin-bottom:0; }
-  .log .meta { font-size:12px; color:var(--muted); }
-  .log .type { display:inline-block; font-size:11px; font-weight:700; color:var(--brand); background:#f0f9ff;
-               border-radius:6px; padding:1px 6px; margin-right:6px; }
-  .log .text { font-size:14px; margin-top:3px; white-space:pre-wrap; word-break:break-word; }
-  .empty { color:var(--muted); font-size:14px; }
-  .msg { text-align:center; padding:40px 20px; color:var(--muted); font-size:15px; }
-  footer { text-align:center; font-size:11px; color:var(--muted); padding:6px 0 24px; }
+  :root { --ink:#0f172a; --ink2:#334155; --muted:#64748b; --line:#e2e8f0; --bg:#f4f6f9; --brand:#0369a1; --brand-d:#0c4a6e; }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; font-size:15px; line-height:1.45;
+         background:var(--bg); color:var(--ink); font-variant-numeric:tabular-nums; }
+  .top { background:linear-gradient(135deg,var(--brand-d),var(--brand)); color:#fff;
+         padding:calc(14px + env(safe-area-inset-top)) 18px 64px; }
+  .brand { display:flex; align-items:center; gap:10px; max-width:560px; margin:0 auto; }
+  .logo { width:34px; height:34px; border-radius:10px; background:rgba(255,255,255,.16); display:grid; place-items:center; flex:none; }
+  .org { font-weight:700; font-size:14px; letter-spacing:.03em; }
+  .unit { font-size:12px; opacity:.75; }
+  main { max-width:560px; margin:-48px auto 0; padding:0 14px calc(24px + env(safe-area-inset-bottom)); }
+  .card { background:#fff; border-radius:18px; box-shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.06);
+          padding:18px; margin-bottom:14px; }
+  .hero .label { font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .hero .code { font-size:28px; font-weight:800; letter-spacing:.01em; line-height:1.15; margin-top:2px; }
+  .hero .name { font-size:17px; font-weight:600; color:var(--ink2); margin-top:2px; word-break:break-word; }
+  .badge { display:inline-flex; align-items:center; gap:7px; margin-top:12px; padding:5px 12px; border-radius:999px;
+           font-size:13px; font-weight:600; }
+  .badge i { width:8px; height:8px; border-radius:50%; background:currentColor; }
+  .s-ok { color:#047857; background:#ecfdf5; } .s-fix { color:#b45309; background:#fffbeb; }
+  .s-spare { color:#0369a1; background:#f0f9ff; } .s-bad { color:#b91c1c; background:#fef2f2; } .s-off { color:#475569; background:#f1f5f9; }
+  .user { display:flex; align-items:center; gap:12px; margin-top:16px; padding:12px; border-radius:14px; background:#f0f9ff; }
+  .avatar { width:44px; height:44px; border-radius:50%; background:var(--brand); color:#fff; display:grid; place-items:center;
+            font-weight:700; font-size:16px; flex:none; }
+  .avatar.none { background:#cbd5e1; }
+  .user .k { font-size:12px; color:var(--muted); }
+  .user .v { font-size:16px; font-weight:700; word-break:break-word; }
+  .user .v.none { color:var(--muted); font-weight:500; }
+  .info { padding:4px 18px; }
+  .tile { display:flex; gap:12px; align-items:center; padding:12px 0; min-width:0; }
+  .tile + .tile { border-top:1px solid #f1f5f9; }
+  .ic { width:32px; height:32px; border-radius:9px; background:#f1f5f9; color:var(--brand); display:grid; place-items:center; flex:none; }
+  .tile .k { font-size:12px; color:var(--muted); }
+  .tile .v { font-size:14px; font-weight:600; word-break:break-word; }
+  h2 { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:16px; margin:0 0 14px; }
+  h2 .count { font-size:12px; font-weight:600; color:var(--brand); background:#f0f9ff; border-radius:999px; padding:2px 10px; }
+  .tl { position:relative; margin:0; padding:0; list-style:none; }
+  .tl li { position:relative; padding:0 0 18px 26px; }
+  .tl li:last-child { padding-bottom:0; }
+  .tl li::before { content:""; position:absolute; left:6px; top:18px; bottom:-2px; width:2px; background:var(--line); }
+  .tl li:last-child::before { display:none; }
+  .dot { position:absolute; left:0; top:4px; width:14px; height:14px; border-radius:50%; border:3px solid #fff;
+         box-shadow:0 0 0 1px var(--line); background:var(--brand); }
+  .tl .row { display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; }
+  .tl .date { font-weight:700; font-size:14px; }
+  .chip { font-size:12px; font-weight:600; padding:2px 8px; border-radius:7px; }
+  .t-fix { color:#b45309; background:#fffbeb; } .t-maint { color:#0369a1; background:#f0f9ff; }
+  .t-check { color:#047857; background:#ecfdf5; } .t-up { color:#6d28d9; background:#f5f3ff; } .t-other { color:#475569; background:#f1f5f9; }
+  .tl .text { margin-top:4px; white-space:pre-wrap; word-break:break-word; }
+  .tl .by { margin-top:2px; font-size:13px; color:var(--muted); }
+  .empty { display:flex; align-items:center; gap:10px; color:var(--muted); font-size:14px; padding:6px 0; }
+  .state { text-align:center; padding:36px 22px; }
+  .state .ic { width:52px; height:52px; border-radius:16px; margin:0 auto 12px; }
+  .state p { margin:0; color:var(--ink2); }
+  .btn { margin-top:16px; border:0; border-radius:12px; background:var(--brand); color:#fff; font:inherit; font-weight:600;
+         padding:11px 20px; min-height:44px; }
+  .sk { background:linear-gradient(90deg,#eef2f6 25%,#e2e8f0 37%,#eef2f6 63%); background-size:400% 100%;
+        animation:sk 1.2s ease infinite; border-radius:8px; height:14px; margin:8px 0; }
+  @keyframes sk { 0% { background-position:100% 50%; } 100% { background-position:0 50%; } }
+  footer { text-align:center; font-size:12px; color:var(--muted); padding:4px 10px 8px; }
 </style>
 </head>
 <body>
-<header><div class="org" id="org"></div><div class="unit">Tổ CNTT · Thông tin thiết bị</div></header>
-<main id="app"><div class="msg">Đang tải…</div></main>
+<div class="top"><div class="brand">
+  <div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+  <div><div class="org" id="org"></div><div class="unit">Tổ CNTT · Thông tin thiết bị</div></div>
+</div></div>
+<main id="app"><section class="card"><div class="sk" style="width:40%"></div><div class="sk" style="width:70%;height:24px"></div><div class="sk" style="width:55%"></div></section><section class="card"><div class="sk"></div><div class="sk" style="width:80%"></div></section></main>
 <script>
 (function () {
   var SUPABASE_URL = "https://fdwgjtfczfnqfrkfvkcn.supabase.co";
@@ -52,12 +85,28 @@
   document.getElementById('org').textContent = ORG;
   var app = document.getElementById('app');
 
+  /* Biểu tượng cố định (không chứa dữ liệu), còn mọi dữ liệu đều gán bằng textContent */
+  var ICON = {
+    dept: '<path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/>',
+    pin: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+    layers: '<path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="m2 16 10 5 10-5M2 12l10 5 10-5"/>',
+    tag: '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+    wrench: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5z"/>',
+    alert: '<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+    wifi: '<path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01M2 9a15 15 0 0 1 20 0"/>'
+  };
+  function svg(name, size) {
+    var s = size || 18;
+    return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICON[name] + '</svg>';
+  }
   function el(tag, cls, text) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
     if (text !== undefined && text !== null) e.textContent = text;
     return e;
   }
+  function icon(name, size) { var d = el('div', 'ic'); d.innerHTML = svg(name, size); return d; }
   function vnDate(iso) {
     if (!iso) return '';
     var p = String(iso).slice(0, 10).split('-');
@@ -69,12 +118,29 @@
     var z = function (n) { return (n < 10 ? '0' : '') + n; };
     return z(d.getDate()) + '/' + z(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' + z(d.getHours()) + ':' + z(d.getMinutes());
   }
-  function message(text) { app.innerHTML = ''; app.appendChild(el('div', 'msg', text)); }
+  function initials(name) {
+    var w = String(name).trim().split(/\s+/);
+    return (w.length > 1 ? w[w.length - 2].charAt(0) + w[w.length - 1].charAt(0) : w[0].charAt(0)).toUpperCase();
+  }
+  function state(iconName, text, retry) {
+    app.innerHTML = '';
+    var c = el('section', 'card state');
+    c.appendChild(icon(iconName, 26));
+    c.appendChild(el('p', '', text));
+    if (retry) {
+      var b = el('button', 'btn', 'Thử lại');
+      b.onclick = function () { location.reload(); };
+      c.appendChild(b);
+    }
+    app.appendChild(c);
+  }
   var STATUS = { 'Đang hoạt động': 's-ok', 'Đang sửa chữa': 's-fix', 'Dự phòng': 's-spare', 'Hỏng chờ thanh lý': 's-bad', 'Đã thanh lý': 's-off' };
+  var TYPE = { 'Sửa chữa': 't-fix', 'Bảo trì định kỳ': 't-maint', 'Kiểm tra': 't-check', 'Nâng cấp': 't-up' };
+  var DOT = { 't-fix': '#d97706', 't-maint': '#0369a1', 't-check': '#059669', 't-up': '#7c3aed', 't-other': '#64748b' };
 
-  if (!SUPABASE_URL || !PUBLISHABLE_KEY) { message('Trang xem đang được cài đặt. Vui lòng thử lại sau.'); return; }
+  if (!SUPABASE_URL || !PUBLISHABLE_KEY) { state('alert', 'Trang xem đang được cài đặt. Vui lòng thử lại sau.'); return; }
   var token = new URLSearchParams(location.search).get('t') || '';
-  if (!/^[a-f0-9]{20,64}$/.test(token)) { message('Mã QR không hợp lệ. Vui lòng quét lại tem dán trên máy.'); return; }
+  if (!/^[a-f0-9]{20,64}$/.test(token)) { state('search', 'Mã QR không hợp lệ. Vui lòng quét lại tem dán trên máy.'); return; }
 
   var headers = { 'Content-Type': 'application/json', apikey: PUBLISHABLE_KEY };
   if (PUBLISHABLE_KEY.indexOf('sb_') !== 0) headers.Authorization = 'Bearer ' + PUBLISHABLE_KEY;
@@ -84,48 +150,86 @@
   })
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function (a) {
-      if (!a) { message('Không tìm thấy thiết bị. Tem có thể đã cũ hoặc máy đã bị xóa khỏi danh sách.'); return; }
+      if (!a) { state('search', 'Không tìm thấy thiết bị. Tem có thể đã cũ hoặc máy đã bị xóa khỏi danh sách.'); return; }
       app.innerHTML = '';
       document.title = a.code + ' · ' + a.name;
 
-      var top = el('section', 'card');
-      top.appendChild(el('div', 'code', a.code));
-      top.appendChild(el('div', 'name', a.name));
+      /* Mã máy, tên, trạng thái, người dùng */
+      var hero = el('section', 'card hero');
+      hero.appendChild(el('div', 'label', 'Mã thiết bị'));
+      hero.appendChild(el('div', 'code', a.code));
+      hero.appendChild(el('div', 'name', a.name));
       var badge = el('span', 'badge ' + (STATUS[a.status] || 's-off'));
       badge.appendChild(el('i'));
-      badge.appendChild(document.createTextNode(a.status || 'Không rõ'));
-      top.appendChild(badge);
-      app.appendChild(top);
+      badge.appendChild(document.createTextNode(a.status || 'Không rõ trạng thái'));
+      hero.appendChild(badge);
+      /* Supabase cài theo bản cũ không trả về userName: ẩn ô này thay vì báo nhầm "Chưa bàn giao" */
+      if (a.userName !== undefined && a.userName !== null) {
+        var user = el('div', 'user');
+        var hasUser = !!String(a.userName).trim();
+        user.appendChild(el('div', 'avatar' + (hasUser ? '' : ' none'), hasUser ? initials(a.userName) : '?'));
+        var uText = el('div');
+        uText.appendChild(el('div', 'k', 'Người dùng'));
+        uText.appendChild(el('div', 'v' + (hasUser ? '' : ' none'), hasUser ? a.userName : 'Chưa bàn giao'));
+        user.appendChild(uText);
+        hero.appendChild(user);
+      }
+      app.appendChild(hero);
 
-      var info = el('section', 'card');
-      var dl = el('dl');
-      [['Khoa / phòng ban', a.department], ['Vị trí đặt máy', a.room], ['Nhóm thiết bị', a.category], ['Hãng / model', a.brandModel]]
-        .forEach(function (row) {
-          if (!row[1]) return;
-          dl.appendChild(el('dt', '', row[0]));
-          dl.appendChild(el('dd', '', row[1]));
+      /* Vị trí và thông tin chung */
+      var rows = [['dept', 'Khoa / phòng ban', a.department], ['pin', 'Vị trí đặt máy', a.room],
+                  ['layers', 'Nhóm thiết bị', a.category], ['tag', 'Hãng / model', a.brandModel]]
+        .filter(function (r) { return r[2]; });
+      if (rows.length) {
+        var info = el('section', 'card info');
+        rows.forEach(function (r) {
+          var t = el('div', 'tile');
+          t.appendChild(icon(r[0]));
+          var box = el('div');
+          box.style.minWidth = '0';
+          box.appendChild(el('div', 'k', r[1]));
+          box.appendChild(el('div', 'v', r[2]));
+          t.appendChild(box);
+          info.appendChild(t);
         });
-      info.appendChild(dl);
-      app.appendChild(info);
+        app.appendChild(info);
+      }
 
+      /* Lịch sử sửa chữa dạng dòng thời gian, mới nhất ở trên */
       var logs = Array.isArray(a.logs) ? a.logs : [];
       var hist = el('section', 'card');
-      hist.appendChild(el('h2', '', 'Lịch sử sửa chữa & bảo trì (' + logs.length + ')'));
-      if (!logs.length) hist.appendChild(el('div', 'empty', 'Chưa ghi nhận lần sửa chữa, bảo trì nào.'));
-      logs.forEach(function (l) {
-        var item = el('div', 'log');
-        var meta = el('div', 'meta');
-        meta.appendChild(el('span', 'type', l.type));
-        meta.appendChild(document.createTextNode(vnDate(l.date) + (l.performer ? ' · ' + l.performer : '')));
-        item.appendChild(meta);
-        item.appendChild(el('div', 'text', l.content));
-        hist.appendChild(item);
-      });
+      var h = el('h2');
+      h.appendChild(el('span', '', 'Lịch sử sửa chữa & bảo trì'));
+      h.appendChild(el('span', 'count', logs.length + ' lần'));
+      hist.appendChild(h);
+      if (!logs.length) {
+        var em = el('div', 'empty');
+        em.appendChild(icon('wrench'));
+        em.appendChild(el('span', '', 'Chưa ghi nhận lần sửa chữa, bảo trì nào.'));
+        hist.appendChild(em);
+      } else {
+        var ul = el('ul', 'tl');
+        logs.forEach(function (l) {
+          var cls = TYPE[l.type] || 't-other';
+          var li = el('li');
+          var dot = el('span', 'dot');
+          dot.style.background = DOT[cls];
+          li.appendChild(dot);
+          var row = el('div', 'row');
+          row.appendChild(el('span', 'date', vnDate(l.date)));
+          row.appendChild(el('span', 'chip ' + cls, l.type));
+          li.appendChild(row);
+          li.appendChild(el('div', 'text', l.content));
+          if (l.performer) li.appendChild(el('div', 'by', 'Thực hiện: ' + l.performer));
+          ul.appendChild(li);
+        });
+        hist.appendChild(ul);
+      }
       app.appendChild(hist);
 
-      app.appendChild(el('footer', '', 'Dữ liệu cập nhật lúc ' + vnDateTime(a.syncedAt)));
+      app.appendChild(el('footer', '', 'Cập nhật lúc ' + vnDateTime(a.syncedAt) + ' · Thông tin sai, vui lòng báo Tổ CNTT'));
     })
-    .catch(function () { message('Không tải được dữ liệu. Kiểm tra kết nối mạng rồi thử lại.'); });
+    .catch(function () { state('wifi', 'Không tải được dữ liệu. Kiểm tra kết nối mạng rồi thử lại.', true); });
 })();
 </script>
 </body>
